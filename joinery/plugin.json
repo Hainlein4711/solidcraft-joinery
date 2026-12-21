@@ -1,7 +1,7 @@
 {
   "id": "joinery",
   "name": "Joinery",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "min_host_version": "0.68.0",
   "description": "Woodworking joints between two existing boards: box joints, through dovetails, dowel joints and half-laps, cut as exact geometry; plus a cut list of any design with counts, board feet and CSV.",
   "capabilities": [
@@ -134,7 +134,8 @@
                   "title": "Wood"
                 }
               ],
-              "x-solidcraft-section": "Clearance"
+              "x-solidcraft-section": "Clearance",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-joinery#readme"
             },
             "clearance": {
               "type": "number",
@@ -160,7 +161,8 @@
                   "value": 0
                 }
               ],
-              "x-solidcraft-section": "Clearance"
+              "x-solidcraft-section": "Clearance",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-joinery#readme"
             }
           },
           "x-solidcraft-submit-label": "Cut Box Joint",
@@ -225,7 +227,8 @@
                   "const": "custom",
                   "title": "Custom angle"
                 }
-              ]
+              ],
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-joinery#readme"
             },
             "angle": {
               "type": "number",
@@ -277,7 +280,8 @@
                   "title": "Wood"
                 }
               ],
-              "x-solidcraft-section": "Clearance"
+              "x-solidcraft-section": "Clearance",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-joinery#readme"
             },
             "clearance": {
               "type": "number",
@@ -303,7 +307,8 @@
                   "value": 0
                 }
               ],
-              "x-solidcraft-section": "Clearance"
+              "x-solidcraft-section": "Clearance",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-joinery#readme"
             }
           },
           "x-solidcraft-submit-label": "Cut Dovetail",
@@ -356,7 +361,8 @@
                   "const": "custom",
                   "title": "Custom diameter"
                 }
-              ]
+              ],
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-joinery#readme"
             },
             "diameter": {
               "type": "number",
@@ -452,7 +458,8 @@
                   "title": "Wood"
                 }
               ],
-              "x-solidcraft-section": "Clearance"
+              "x-solidcraft-section": "Clearance",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-joinery#readme"
             },
             "clearance": {
               "type": "number",
@@ -478,7 +485,8 @@
                   "value": 0
                 }
               ],
-              "x-solidcraft-section": "Clearance"
+              "x-solidcraft-section": "Clearance",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-joinery#readme"
             }
           },
           "x-solidcraft-submit-label": "Drill Dowel Joint",
@@ -541,7 +549,8 @@
                   "title": "Wood"
                 }
               ],
-              "x-solidcraft-section": "Clearance"
+              "x-solidcraft-section": "Clearance",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-joinery#readme"
             },
             "clearance": {
               "type": "number",
@@ -567,7 +576,8 @@
                   "value": 0
                 }
               ],
-              "x-solidcraft-section": "Clearance"
+              "x-solidcraft-section": "Clearance",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-joinery#readme"
             }
           },
           "x-solidcraft-submit-label": "Cut Half-Lap",

@@ -3,7 +3,7 @@
   "id": "joinery",
   "name": "Joinery",
   "kind": "plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
   "summary": "Box joints, through dovetails, dowel joints and half-laps between any two boards of your design, plus a cut list with board feet and CSV.",
@@ -23,11 +23,29 @@
   ],
   "permissions": [],
   "files": [
-    {"asset": "joinery-0.1.0.zip", "role": "package"},
-    {"path": "images/workshop-card.png", "role": "image"},
-    {"path": "images/box-joint.png", "role": "image"},
-    {"path": "images/dovetail.png", "role": "image"},
-    {"path": "images/dowel-joint.png", "role": "image"},
-    {"path": "images/half-lap.png", "role": "image"}
+    {
+      "asset": "joinery-0.1.1.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/workshop-card.png",
+      "role": "image"
+    },
+    {
+      "path": "images/box-joint.png",
+      "role": "image"
+    },
+    {
+      "path": "images/dovetail.png",
+      "role": "image"
+    },
+    {
+      "path": "images/dowel-joint.png",
+      "role": "image"
+    },
+    {
+      "path": "images/half-lap.png",
+      "role": "image"
+    }
   ]
 }
