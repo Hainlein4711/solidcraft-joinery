@@ -1,0 +1,12 @@
+{
+  "entry": "dovetail",
+  "description": "Front gets four tails at 1:8, half-tails at the edges, for wood: the joint takes exactly one overlap.",
+  "design": "corner.sc",
+  "params": {"boards": ["Side", "Front"], "tail_board": "second", "slope": "1:8", "tails": 4, "half_pins": false, "made_for": "wood"},
+  "expect": {
+    "reply": {"result": {"tail_board": "Front", "tails": 4, "angle_deg": 7.125, "half_pins": false,
+      "removed_mm3": {"tail_board": 8019.0, "pin_board": 24381.0}}},
+    "model": {"body_count": 2, "total": {"volume_mm3": 597600.0}},
+    "tolerance": 0.0001
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "entry": "half-lap",
+  "description": "Butted boards do not cross.",
+  "design": "butt.sc",
+  "params": {"boards": ["Side", "Front"]},
+  "expect": {"error": "invalid_input", "message": "the boards only touch"}
+}

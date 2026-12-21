@@ -1,0 +1,11 @@
+{
+  "entry": "cut-list",
+  "description": "Only Side, in inches, changing nothing.",
+  "design": "corner.sc",
+  "params": {"bodies": [{"type": "body", "name": "Side"}], "units": "in"},
+  "expect": {
+    "reply": {"result": {"units": "in", "rows": [{"count": 1, "length": 7.874, "width": 3.937, "thickness": 0.709, "board_feet": 0.153}],
+      "totals": {"parts": 1}, "note": null}},
+    "model": {"body_count": 2, "total": {"volume_mm3": 630000.0}}
+  }
+}

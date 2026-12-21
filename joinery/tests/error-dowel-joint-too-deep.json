@@ -1,0 +1,7 @@
+{
+  "entry": "dowel-joint",
+  "description": "An 18 mm hole would break through the 18 mm Side.",
+  "design": "butt.sc",
+  "params": {"boards": ["Side", "Front"], "depth_first": 18},
+  "expect": {"error": "invalid_input", "message": "would break through"}
+}

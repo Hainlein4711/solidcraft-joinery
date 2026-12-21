@@ -1,0 +1,12 @@
+{
+  "entry": "dowel-joint",
+  "description": "Two 8 mm dowels across the butt of Front's end on Side's face: 12 mm into Side, 25 mm into Front.",
+  "design": "butt.sc",
+  "params": {"boards": ["Side", "Front"], "depth_first": 12, "depth_second": 25, "made_for": "wood"},
+  "expect": {
+    "reply": {"result": {"dowels": 2, "hole_diameter": 8.0, "dowel_length": 35.0, "positions": [20.0, 80.0],
+      "removed_mm3": {"first": 1206.372, "second": 2513.274}}},
+    "model": {"body_count": 2, "total": {"volume_mm3": 593880.3543}},
+    "tolerance": 0.0001
+  }
+}

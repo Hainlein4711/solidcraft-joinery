@@ -1,0 +1,7 @@
+{
+  "entry": "dowel-joint",
+  "description": "Overlapping boards are no butt joint.",
+  "design": "corner.sc",
+  "params": {"boards": ["Side", "Front"]},
+  "expect": {"error": "invalid_input", "message": "the boards overlap"}
+}

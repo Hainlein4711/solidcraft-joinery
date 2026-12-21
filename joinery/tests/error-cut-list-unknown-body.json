@@ -1,0 +1,7 @@
+{
+  "entry": "cut-list",
+  "description": "A picked body that is not in the design is refused.",
+  "design": "corner.sc",
+  "params": {"bodies": ["Lid"]},
+  "expect": {"error": "invalid_input", "message": "no body named"}
+}

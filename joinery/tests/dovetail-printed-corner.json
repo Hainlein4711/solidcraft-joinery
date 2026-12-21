@@ -1,0 +1,12 @@
+{
+  "entry": "dovetail",
+  "description": "Three tails on Side, 1:6, half-pins at both edges, sockets in Front widened by 0.15 mm.",
+  "design": "corner.sc",
+  "params": {"boards": ["Side", "Front"]},
+  "expect": {
+    "reply": {"result": {"tail_board": "Side", "pin_board": "Front", "tails": 3, "angle_deg": 9.462, "tail_width": 27.3333,
+      "removed_mm3": {"tail_board": 8748.0, "pin_board": 23947.622}}},
+    "model": {"body_count": 2, "total": {"volume_mm3": 597304.3777}},
+    "tolerance": 0.0001
+  }
+}

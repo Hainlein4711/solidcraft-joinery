@@ -1,0 +1,7 @@
+{
+  "entry": "dovetail",
+  "description": "Butted boards have no overlap to cut dovetails from.",
+  "design": "butt.sc",
+  "params": {"boards": ["Side", "Front"]},
+  "expect": {"error": "invalid_input", "message": "the boards only touch"}
+}

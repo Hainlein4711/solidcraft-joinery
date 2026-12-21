@@ -1,0 +1,7 @@
+{
+  "entry": "dowel-joint",
+  "description": "The same board twice is refused.",
+  "design": "butt.sc",
+  "params": {"boards": ["Side", "Side"]},
+  "expect": {"error": "invalid_input", "message": "two different boards"}
+}

@@ -1,0 +1,12 @@
+{
+  "entry": "box-joint",
+  "description": "Wood, fingers about 12 mm wide: 8 fingers of 12.5 mm, Front has the first one; with no clearance the joint takes exactly one overlap.",
+  "design": "corner.sc",
+  "params": {"boards": ["Side", "Front"], "size_by": "width", "finger_width": 12, "first_finger": "second", "made_for": "wood"},
+  "expect": {
+    "reply": {"result": {"fingers": 8, "finger_width": 12.5, "clearance": 0.0, "first_finger": "Front",
+      "removed_mm3": {"first": 16200.0, "second": 16200.0}}},
+    "model": {"body_count": 2, "total": {"volume_mm3": 597600.0}},
+    "tolerance": 0.0001
+  }
+}

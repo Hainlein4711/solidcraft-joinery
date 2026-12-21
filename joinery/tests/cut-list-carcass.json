@@ -1,0 +1,23 @@
+{
+  "entry": "cut-list",
+  "description": "A carcass of five boards: top and bottom, the two sides, and the back, with a note.",
+  "design": "carcass.sc",
+  "params": {"add_note": true},
+  "expect": {
+    "reply": {"result": {
+      "units": "mm",
+      "rows": [
+        {"part": 1, "count": 2, "length": 564.0, "width": 300.0, "thickness": 18.0, "volume_cm3": 6091.2, "board_feet": 2.581, "bodies": ["Top", "Bottom"]},
+        {"part": 2, "count": 2, "length": 400.0, "width": 300.0, "thickness": 18.0, "volume_cm3": 4320.0, "board_feet": 1.831, "bodies": ["Side L", "Side R"]},
+        {"part": 3, "count": 1, "length": 600.0, "width": 400.0, "thickness": 6.0, "volume_cm3": 1440.0, "board_feet": 0.61, "bodies": ["Back"]}
+      ],
+      "by_thickness": [
+        {"thickness": 18.0, "total_length": 1928.0, "board_feet": 4.412},
+        {"thickness": 6.0, "total_length": 600.0, "board_feet": 0.61}
+      ],
+      "totals": {"parts": 5, "volume_cm3": 11851.2, "board_feet": 5.022},
+      "csv": "Part,Count,Length (mm),Width (mm),Thickness (mm),Volume (cm3),Board feet,Bodies\n1,2,564,300,18,6091.2,2.581,Top; Bottom\n2,2,400,300,18,4320,1.831,Side L; Side R\n3,1,600,400,6,1440,0.61,Back\n"
+    }},
+    "model": {"body_count": 5}
+  }
+}

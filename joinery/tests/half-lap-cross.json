@@ -1,0 +1,12 @@
+{
+  "entry": "half-lap",
+  "description": "Rail and Stile cross flat; each loses half its 18 mm where they cross.",
+  "design": "cross.sc",
+  "params": {"boards": ["Rail", "Stile"], "made_for": "wood"},
+  "expect": {
+    "reply": {"result": {"on_top": "Rail", "thickness_axis": "Z", "notch_depth": 9.0,
+      "removed_mm3": {"first": 14400.0, "second": 14400.0}}},
+    "model": {"body_count": 2, "total": {"volume_mm3": 223200.0}},
+    "tolerance": 0.0001
+  }
+}

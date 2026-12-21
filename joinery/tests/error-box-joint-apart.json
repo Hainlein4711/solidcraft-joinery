@@ -1,0 +1,7 @@
+{
+  "entry": "box-joint",
+  "description": "Boards that do not touch are refused.",
+  "design": "apart.sc",
+  "params": {"boards": ["Side", "Front"]},
+  "expect": {"error": "invalid_input", "message": "the boards do not touch"}
+}

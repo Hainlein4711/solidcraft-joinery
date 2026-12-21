@@ -1,0 +1,12 @@
+{
+  "entry": "box-joint",
+  "description": "Five fingers at the corner of two 18 mm boards, printing clearance 0.15 mm: Side keeps fingers 1, 3, 5.",
+  "design": "corner.sc",
+  "params": {"boards": [{"type": "body", "name": "Side"}, {"type": "body", "name": "Front"}]},
+  "expect": {
+    "reply": {"result": {"fingers": 5, "finger_width": 20.0, "clearance": 0.15, "corner_axis": "Z", "first_finger": "Side",
+      "removed_mm3": {"first": 13057.2, "second": 19537.2}}},
+    "model": {"body_count": 2, "total": {"volume_mm3": 597405.6}},
+    "tolerance": 0.0001
+  }
+}

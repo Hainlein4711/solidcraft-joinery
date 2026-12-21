@@ -1,0 +1,12 @@
+{
+  "entry": "half-lap",
+  "description": "The corner boards stand on edge: Front keeps its upper half, notches 0.15 mm wider for printing.",
+  "design": "corner.sc",
+  "params": {"boards": ["Side", "Front"], "on_top": "second"},
+  "expect": {
+    "reply": {"result": {"on_top": "Front", "notch_depth": 50.0,
+      "removed_mm3": {"first": 16335.0, "second": 16335.0}}},
+    "model": {"body_count": 2, "total": {"volume_mm3": 597330.0}},
+    "tolerance": 0.0001
+  }
+}

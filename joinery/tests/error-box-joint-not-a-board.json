@@ -1,0 +1,7 @@
+{
+  "entry": "box-joint",
+  "description": "A round post is not a rectangular board.",
+  "design": "round.sc",
+  "params": {"boards": ["Side", "Post"]},
+  "expect": {"error": "invalid_input", "message": "is not a rectangular board"}
+}

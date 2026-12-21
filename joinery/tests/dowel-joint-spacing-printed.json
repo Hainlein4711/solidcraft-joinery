@@ -1,0 +1,12 @@
+{
+  "entry": "dowel-joint",
+  "description": "6 mm dowels every 25 mm, 15 mm from the edges: three dowels; printing clearance makes 6.3 mm holes.",
+  "design": "butt.sc",
+  "params": {"boards": ["Side", "Front"], "size": "6", "place_by": "spacing", "spacing": 25, "edge_distance": 15, "depth_first": 10, "depth_second": 20},
+  "expect": {
+    "reply": {"result": {"dowels": 3, "hole_diameter": 6.3, "positions": [25.0, 50.0, 75.0],
+      "removed_mm3": {"first": 935.174, "second": 1870.347}}},
+    "model": {"body_count": 2, "total": {"volume_mm3": 594794.4792}},
+    "tolerance": 0.0001
+  }
+}

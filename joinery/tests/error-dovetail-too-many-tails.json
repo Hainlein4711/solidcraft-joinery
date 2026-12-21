@@ -1,0 +1,7 @@
+{
+  "entry": "dovetail",
+  "description": "12 tails do not fit along 100 mm.",
+  "design": "corner.sc",
+  "params": {"boards": ["Side", "Front"], "tails": 12},
+  "expect": {"error": "invalid_input", "message": "too many tails for the width"}
+}

@@ -1,0 +1,629 @@
+{
+  "id": "joinery",
+  "name": "Joinery",
+  "version": "0.1.0",
+  "min_host_version": "0.68.0",
+  "description": "Woodworking joints between two existing boards: box joints, through dovetails, dowel joints and half-laps, cut as exact geometry; plus a cut list of any design with counts, board feet and CSV.",
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "runtime": {
+    "module": "joinery.wasm",
+    "commands": [
+      "inspect.measure",
+      "model.faces",
+      "solid.box",
+      "solid.cylinder",
+      "sketch.create",
+      "sketch.line",
+      "sketch.finish",
+      "solid.extrude",
+      "note.add"
+    ],
+    "limits": {
+      "fuel": 1000000000,
+      "memory_mib": 64,
+      "deadline_ms": 10000
+    },
+    "ribbon_groups": [
+      {
+        "label": "Joinery",
+        "entries": [
+          "box-joint",
+          "dovetail",
+          "dowel-joint",
+          "half-lap",
+          "cut-list"
+        ],
+        "icon": "icons/joinery.svg"
+      }
+    ],
+    "entries": [
+      {
+        "name": "box-joint",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Box Joint",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "boards"
+          ],
+          "properties": {
+            "boards": {
+              "type": "array",
+              "title": "Boards",
+              "description": "Two boards whose ends overlap at a right-angle corner, both running to the outside of the corner.",
+              "minItems": 2,
+              "maxItems": 2,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "body"
+                ]
+              }
+            },
+            "size_by": {
+              "type": "string",
+              "title": "Size fingers by",
+              "default": "count",
+              "oneOf": [
+                {
+                  "const": "count",
+                  "title": "Finger count"
+                },
+                {
+                  "const": "width",
+                  "title": "Finger width"
+                }
+              ]
+            },
+            "fingers": {
+              "type": "integer",
+              "title": "Fingers",
+              "default": 5,
+              "minimum": 2,
+              "maximum": 100,
+              "description": "Fingers along the corner, both boards together.",
+              "x-solidcraft-visible-when": {
+                "field": "size_by",
+                "eq": "count"
+              }
+            },
+            "finger_width": {
+              "type": "number",
+              "title": "Finger width",
+              "default": 20,
+              "minimum": 2,
+              "maximum": 500,
+              "unit": "mm",
+              "description": "Wanted finger width; rounded so whole fingers fill the corner.",
+              "x-solidcraft-visible-when": {
+                "field": "size_by",
+                "eq": "width"
+              }
+            },
+            "first_finger": {
+              "type": "string",
+              "title": "First finger on",
+              "default": "first",
+              "description": "The board that has the finger at the corner's low end (lowest X, Y or Z).",
+              "oneOf": [
+                {
+                  "const": "first",
+                  "title": "First picked board"
+                },
+                {
+                  "const": "second",
+                  "title": "Second picked board"
+                }
+              ]
+            },
+            "made_for": {
+              "type": "string",
+              "title": "Made for",
+              "default": "print",
+              "description": "Sets the default clearance: 0.15 mm for a 3D print, 0 for wood.",
+              "oneOf": [
+                {
+                  "const": "print",
+                  "title": "3D print"
+                },
+                {
+                  "const": "wood",
+                  "title": "Wood"
+                }
+              ],
+              "x-solidcraft-section": "Clearance"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Clearance per side",
+              "default": 0.15,
+              "minimum": 0,
+              "maximum": 1,
+              "unit": "mm",
+              "description": "Gap on each side of every finger.",
+              "x-solidcraft-defaults": [
+                {
+                  "when": {
+                    "field": "made_for",
+                    "eq": "print"
+                  },
+                  "value": 0.15
+                },
+                {
+                  "when": {
+                    "field": "made_for",
+                    "eq": "wood"
+                  },
+                  "value": 0
+                }
+              ],
+              "x-solidcraft-section": "Clearance"
+            }
+          },
+          "x-solidcraft-submit-label": "Cut Box Joint",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/box-joint.svg"
+        }
+      },
+      {
+        "name": "dovetail",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Through Dovetail",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "boards"
+          ],
+          "properties": {
+            "boards": {
+              "type": "array",
+              "title": "Boards",
+              "description": "Two boards whose ends overlap at a right-angle corner, both running to the outside of the corner.",
+              "minItems": 2,
+              "maxItems": 2,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "body"
+                ]
+              }
+            },
+            "tail_board": {
+              "type": "string",
+              "title": "Tail board",
+              "default": "first",
+              "description": "The board that gets the tails; the other gets the pins.",
+              "oneOf": [
+                {
+                  "const": "first",
+                  "title": "First picked board"
+                },
+                {
+                  "const": "second",
+                  "title": "Second picked board"
+                }
+              ]
+            },
+            "slope": {
+              "type": "string",
+              "title": "Slope",
+              "default": "1:6",
+              "oneOf": [
+                {
+                  "const": "1:6",
+                  "title": "1:6 (hardwood)"
+                },
+                {
+                  "const": "1:8",
+                  "title": "1:8 (softwood)"
+                },
+                {
+                  "const": "custom",
+                  "title": "Custom angle"
+                }
+              ]
+            },
+            "angle": {
+              "type": "number",
+              "title": "Angle",
+              "default": 9.5,
+              "minimum": 3,
+              "maximum": 20,
+              "unit": "°",
+              "description": "Lean of each tail side from square.",
+              "x-solidcraft-visible-when": {
+                "field": "slope",
+                "eq": "custom"
+              }
+            },
+            "tails": {
+              "type": "integer",
+              "title": "Tails",
+              "default": 3,
+              "minimum": 1,
+              "maximum": 30
+            },
+            "pin_width": {
+              "type": "number",
+              "title": "Pin width",
+              "default": 6,
+              "minimum": 2,
+              "maximum": 100,
+              "unit": "mm",
+              "description": "Width of each pin at its narrow end, on the tail board's end; a half-pin is half of it."
+            },
+            "half_pins": {
+              "type": "boolean",
+              "title": "Half-pins at the edges",
+              "default": true,
+              "description": "On: the joint starts and ends with a half-pin. Off: with half-tails."
+            },
+            "made_for": {
+              "type": "string",
+              "title": "Made for",
+              "default": "print",
+              "description": "Sets the default clearance: 0.15 mm for a 3D print, 0 for wood.",
+              "oneOf": [
+                {
+                  "const": "print",
+                  "title": "3D print"
+                },
+                {
+                  "const": "wood",
+                  "title": "Wood"
+                }
+              ],
+              "x-solidcraft-section": "Clearance"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Clearance per side",
+              "default": 0.15,
+              "minimum": 0,
+              "maximum": 1,
+              "unit": "mm",
+              "description": "Gap on each side of every tail in its socket.",
+              "x-solidcraft-defaults": [
+                {
+                  "when": {
+                    "field": "made_for",
+                    "eq": "print"
+                  },
+                  "value": 0.15
+                },
+                {
+                  "when": {
+                    "field": "made_for",
+                    "eq": "wood"
+                  },
+                  "value": 0
+                }
+              ],
+              "x-solidcraft-section": "Clearance"
+            }
+          },
+          "x-solidcraft-submit-label": "Cut Dovetail",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/dovetail.svg"
+        }
+      },
+      {
+        "name": "dowel-joint",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Dowel Joint",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "boards"
+          ],
+          "properties": {
+            "boards": {
+              "type": "array",
+              "title": "Boards",
+              "description": "Two boards that touch face to face: the end or edge of one against the other.",
+              "minItems": 2,
+              "maxItems": 2,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "body"
+                ]
+              }
+            },
+            "size": {
+              "type": "string",
+              "title": "Dowel",
+              "default": "8",
+              "oneOf": [
+                {
+                  "const": "6",
+                  "title": "6 mm"
+                },
+                {
+                  "const": "8",
+                  "title": "8 mm"
+                },
+                {
+                  "const": "10",
+                  "title": "10 mm"
+                },
+                {
+                  "const": "custom",
+                  "title": "Custom diameter"
+                }
+              ]
+            },
+            "diameter": {
+              "type": "number",
+              "title": "Diameter",
+              "default": 8,
+              "minimum": 2,
+              "maximum": 40,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "size",
+                "eq": "custom"
+              }
+            },
+            "place_by": {
+              "type": "string",
+              "title": "Place by",
+              "default": "count",
+              "oneOf": [
+                {
+                  "const": "count",
+                  "title": "Dowel count"
+                },
+                {
+                  "const": "spacing",
+                  "title": "Spacing"
+                }
+              ]
+            },
+            "count": {
+              "type": "integer",
+              "title": "Dowels",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 50,
+              "x-solidcraft-visible-when": {
+                "field": "place_by",
+                "eq": "count"
+              }
+            },
+            "spacing": {
+              "type": "number",
+              "title": "Spacing",
+              "default": 32,
+              "minimum": 4,
+              "maximum": 2000,
+              "unit": "mm",
+              "description": "Centre to centre; as many dowels as fit, centred.",
+              "x-solidcraft-visible-when": {
+                "field": "place_by",
+                "eq": "spacing"
+              }
+            },
+            "edge_distance": {
+              "type": "number",
+              "title": "Edge distance",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 2000,
+              "unit": "mm",
+              "description": "From each end of the joint to the nearest dowel's centre.",
+              "x-solidcraft-section": "Depth & Edge"
+            },
+            "depth_first": {
+              "type": "number",
+              "title": "Depth into first board",
+              "default": 12,
+              "minimum": 2,
+              "maximum": 200,
+              "unit": "mm",
+              "x-solidcraft-section": "Depth & Edge"
+            },
+            "depth_second": {
+              "type": "number",
+              "title": "Depth into second board",
+              "default": 12,
+              "minimum": 2,
+              "maximum": 200,
+              "unit": "mm",
+              "x-solidcraft-section": "Depth & Edge"
+            },
+            "made_for": {
+              "type": "string",
+              "title": "Made for",
+              "default": "print",
+              "description": "Sets the default clearance: 0.15 mm for a 3D print, 0 for wood.",
+              "oneOf": [
+                {
+                  "const": "print",
+                  "title": "3D print"
+                },
+                {
+                  "const": "wood",
+                  "title": "Wood"
+                }
+              ],
+              "x-solidcraft-section": "Clearance"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Clearance per side",
+              "default": 0.15,
+              "minimum": 0,
+              "maximum": 1,
+              "unit": "mm",
+              "description": "Added to the hole's radius.",
+              "x-solidcraft-defaults": [
+                {
+                  "when": {
+                    "field": "made_for",
+                    "eq": "print"
+                  },
+                  "value": 0.15
+                },
+                {
+                  "when": {
+                    "field": "made_for",
+                    "eq": "wood"
+                  },
+                  "value": 0
+                }
+              ],
+              "x-solidcraft-section": "Clearance"
+            }
+          },
+          "x-solidcraft-submit-label": "Drill Dowel Joint",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/dowel-joint.svg"
+        }
+      },
+      {
+        "name": "half-lap",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Half-Lap",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "boards"
+          ],
+          "properties": {
+            "boards": {
+              "type": "array",
+              "title": "Boards",
+              "description": "Two flush boards (same thickness, faces level) that cross, meet in a T or overlap at a corner.",
+              "minItems": 2,
+              "maxItems": 2,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "body"
+                ]
+              }
+            },
+            "on_top": {
+              "type": "string",
+              "title": "Board on top",
+              "default": "first",
+              "description": "The board that keeps its upper half where they cross (towards +X, +Y or +Z across the boards).",
+              "oneOf": [
+                {
+                  "const": "first",
+                  "title": "First picked board"
+                },
+                {
+                  "const": "second",
+                  "title": "Second picked board"
+                }
+              ]
+            },
+            "made_for": {
+              "type": "string",
+              "title": "Made for",
+              "default": "print",
+              "description": "Sets the default clearance: 0.15 mm for a 3D print, 0 for wood.",
+              "oneOf": [
+                {
+                  "const": "print",
+                  "title": "3D print"
+                },
+                {
+                  "const": "wood",
+                  "title": "Wood"
+                }
+              ],
+              "x-solidcraft-section": "Clearance"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Clearance per side",
+              "default": 0.15,
+              "minimum": 0,
+              "maximum": 1,
+              "unit": "mm",
+              "description": "Extra width on each side of each notch.",
+              "x-solidcraft-defaults": [
+                {
+                  "when": {
+                    "field": "made_for",
+                    "eq": "print"
+                  },
+                  "value": 0.15
+                },
+                {
+                  "when": {
+                    "field": "made_for",
+                    "eq": "wood"
+                  },
+                  "value": 0
+                }
+              ],
+              "x-solidcraft-section": "Clearance"
+            }
+          },
+          "x-solidcraft-submit-label": "Cut Half-Lap",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/half-lap.svg"
+        }
+      },
+      {
+        "name": "cut-list",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Cut List",
+          "x-solidcraft-field-order": "declared",
+          "required": [],
+          "properties": {
+            "bodies": {
+              "type": "array",
+              "title": "Bodies",
+              "description": "The bodies to list. None picked: every body in the design.",
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "body"
+                ]
+              }
+            },
+            "units": {
+              "type": "string",
+              "title": "Units",
+              "default": "mm",
+              "oneOf": [
+                {
+                  "const": "mm",
+                  "title": "Millimetres"
+                },
+                {
+                  "const": "in",
+                  "title": "Inches"
+                }
+              ]
+            },
+            "add_note": {
+              "type": "boolean",
+              "title": "Add as a note",
+              "default": false,
+              "description": "Also puts the cut list in the design as a note above the parts."
+            }
+          },
+          "x-solidcraft-submit-label": "Generate Cut List",
+          "x-solidcraft-icon": "icons/cut-list.svg"
+        }
+      }
+    ]
+  },
+  "updates": {
+    "github": "Hainlein4711/solidcraft-joinery"
+  }
+}

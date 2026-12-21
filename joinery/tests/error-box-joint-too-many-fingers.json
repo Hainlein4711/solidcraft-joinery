@@ -1,0 +1,7 @@
+{
+  "entry": "box-joint",
+  "description": "60 fingers do not fit along 100 mm.",
+  "design": "corner.sc",
+  "params": {"boards": ["Side", "Front"], "fingers": 60},
+  "expect": {"error": "invalid_input", "message": "too many fingers for the width"}
+}
