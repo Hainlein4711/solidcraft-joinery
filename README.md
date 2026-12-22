@@ -48,6 +48,10 @@ A joint is a set of ordinary cut features in the timeline. **SolidCraft does not
 
 The cut list reads each body's bounding box, so a jointed board is listed at its full stock size. Parts whose sizes agree to `0.1 mm` are one row. Board feet are length × width × thickness in inches divided by 144. **Units** switches the sizes to inches; volumes stay in cm³.
 
+## In SolidCraft
+
+![Joinery in SolidCraft](images/in-app.png)
+
 ## Previews
 
 | Box joint (pulled apart) | Through dovetail (pulled apart) |
