@@ -1,7 +1,7 @@
 {
   "id": "joinery",
   "name": "Joinery",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "min_host_version": "0.68.0",
   "description": "Woodworking joints between two existing boards: box joints, through dovetails, dowel joints and half-laps, cut as exact geometry; plus a cut list of any design with counts, board feet and CSV.",
   "capabilities": [
@@ -10,6 +10,7 @@
   "runtime": {
     "module": "joinery.wasm",
     "commands": [
+      "document.inspect",
       "inspect.measure",
       "model.faces",
       "solid.box",

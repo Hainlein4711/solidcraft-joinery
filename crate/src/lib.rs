@@ -7,6 +7,7 @@ mod cut_list;
 mod dovetail;
 mod dowel;
 mod half_lap;
+mod names;
 
 #[cfg(target_arch = "wasm32")]
 mod component {
@@ -19,12 +20,14 @@ mod component {
 
     use crate::boards::{self, Body};
     use crate::common::{self, PlanError, Step};
+    use crate::names;
     use crate::{box_joint, cut_list, dovetail, dowel, half_lap};
 
     struct Plugin;
 
     impl Guest for Plugin {
         fn execute(entry: String, params: String) -> Result<String, PluginError> {
+            names::start();
             let params: Value =
                 serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
             match entry.as_str() {
@@ -43,7 +46,7 @@ mod component {
         for step in steps {
             let mut call = step.params.clone();
             common::resolve_sketch_refs(&mut call, &sketches).map_err(from_plan)?;
-            let reply = commands::run(step.command, &call.to_string())?;
+            let reply = names::run(step.command, &call.to_string())?;
             if step.command == common::SKETCH_CREATE {
                 let id = common::sketch_id(&parse(&reply)?)
                     .ok_or_else(|| invalid("reply", "sketch.create gave no sketch id"))?;
