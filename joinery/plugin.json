@@ -1,7 +1,7 @@
 {
   "id": "joinery",
   "name": "Joinery",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "min_host_version": "0.70.0",
   "description": "Woodworking joints between two existing boards: box joints, through dovetails, dowel joints and half-laps, cut as exact geometry; plus a printable cut list of any design with counts, board feet and CSV.",
   "capabilities": [
@@ -73,6 +73,7 @@
             "size_by": {
               "type": "string",
               "title": "Size fingers by",
+              "description": "Choose whether you enter the number of fingers or how wide they should be.",
               "default": "count",
               "oneOf": [
                 {
@@ -220,6 +221,7 @@
             "slope": {
               "type": "string",
               "title": "Slope",
+              "description": "How much the sides of the tails widen. 1:6 widens more than 1:8; Custom angle lets you enter your own.",
               "default": "1:6",
               "oneOf": [
                 {
@@ -253,6 +255,7 @@
             "tails": {
               "type": "integer",
               "title": "Tails",
+              "description": "Number of tails along the joint. Too many make them too narrow, and the tool then says so.",
               "default": 3,
               "minimum": 1,
               "maximum": 30
@@ -350,6 +353,7 @@
             "size": {
               "type": "string",
               "title": "Dowel",
+              "description": "Diameter of the dowels. Choose Custom diameter for any other size.",
               "default": "8",
               "oneOf": [
                 {
@@ -374,6 +378,7 @@
             "diameter": {
               "type": "number",
               "title": "Diameter",
+              "description": "Diameter of the dowel itself. The clearance is added to the hole.",
               "default": 8,
               "minimum": 2,
               "maximum": 40,
@@ -386,6 +391,7 @@
             "place_by": {
               "type": "string",
               "title": "Place by",
+              "description": "Choose whether you enter the number of dowels or the distance between them.",
               "default": "count",
               "oneOf": [
                 {
@@ -401,6 +407,7 @@
             "count": {
               "type": "integer",
               "title": "Dowels",
+              "description": "Number of dowels, spread evenly along the joint.",
               "default": 2,
               "minimum": 1,
               "maximum": 50,
@@ -435,6 +442,7 @@
             "depth_first": {
               "type": "number",
               "title": "Depth into first board",
+              "description": "How deep the holes go into the board you picked first.",
               "default": 12,
               "minimum": 2,
               "maximum": 200,
@@ -444,6 +452,7 @@
             "depth_second": {
               "type": "number",
               "title": "Depth into second board",
+              "description": "How deep the holes go into the board you picked second.",
               "default": 12,
               "minimum": 2,
               "maximum": 200,
@@ -615,6 +624,7 @@
             "units": {
               "type": "string",
               "title": "Units",
+              "description": "Unit of the sizes in the cut list.",
               "default": "mm",
               "oneOf": [
                 {
