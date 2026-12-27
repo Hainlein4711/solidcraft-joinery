@@ -157,7 +157,7 @@ mod component {
         Ok(cut_list::reply(&r, &rows, note, drawing).to_string())
     }
 
-    /// Puts the list on a drawing of its own, open and ready to print.
+    /// Puts the list on a drawing of its own, ready to print.
     fn add_drawing(rows: &[cut_list::Row], inches: bool) -> Result<Value, PluginError> {
         let query = json!({"timeline": "summary", "bodies": false, "sketches": false});
         let design = parse(&commands::run("document.inspect", &query.to_string())?)?;
@@ -167,6 +167,8 @@ mod component {
         for (command, params) in cut_sheet::steps(rows, inches, title, &name).map_err(from_plan)? {
             commands::run(command, &params.to_string())?;
         }
+        // The window stays on the model, whose tools would wait for an open drawing.
+        commands::run("drawing.close", "{}")?;
         Ok(json!(name))
     }
 

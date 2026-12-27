@@ -24,6 +24,7 @@
       "drawing.create",
       "drawing.sheet.add",
       "drawing.note.add",
+      "drawing.close",
       "plugin.preview"
     ],
     "limits": {
@@ -636,7 +637,7 @@
               "type": "boolean",
               "title": "Add as a printable sheet",
               "default": false,
-              "description": "Also puts the cut list on a drawing of its own and opens it. Press Ctrl+P there to print it or save it as a PDF."
+              "description": "Also puts the cut list on a drawing of its own. Switch to the Drawing workspace and press Ctrl+P to print it or save it as a PDF."
             }
           },
           "x-solidcraft-submit-label": "Generate Cut List",

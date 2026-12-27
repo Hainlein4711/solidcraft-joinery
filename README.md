@@ -48,7 +48,7 @@ A joint is a set of ordinary cut features in the timeline. **SolidCraft does not
 
 The cut list reads each body's bounding box, so a jointed board is listed at its full stock size. Parts whose sizes agree to `0.1 mm` are one row. Board feet are length × width × thickness in inches divided by 144. **Units** switches the sizes to inches; volumes stay in cm³.
 
-**To print it**, tick **Add as a printable sheet**. The list is put on a drawing of its own, on A4 paper for millimetres and on Letter for inches, and the drawing opens. Press **Ctrl+P** there to print it or save it as a PDF. The drawing stays in the design; it does not follow later changes, so run the tool again after you change a part.
+**To print it**, tick **Add as a printable sheet**. The list is put on a drawing of its own, on A4 paper for millimetres and on Letter for inches. Switch to the **Drawing** workspace and press **Ctrl+P** to print it or save it as a PDF. The drawing stays in the design; it does not follow later changes, so run the tool again after you change a part.
 
 ## Previews
 
