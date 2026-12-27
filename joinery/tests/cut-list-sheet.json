@@ -1,0 +1,10 @@
+{
+  "entry": "cut-list",
+  "description": "The list also becomes a drawing to print; the model stays as it is.",
+  "design": "carcass.sc",
+  "params": {"add_drawing": true},
+  "expect": {
+    "reply": {"result": {"drawing": "Cut List", "note": null, "totals": {"parts": 5}}},
+    "model": {"body_count": 5}
+  }
+}

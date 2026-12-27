@@ -4,40 +4,46 @@ mod boards;
 mod box_joint;
 mod common;
 mod cut_list;
+mod cut_sheet;
 mod dovetail;
 mod dowel;
 mod half_lap;
+mod host;
 mod names;
 
 #[cfg(target_arch = "wasm32")]
 mod component {
     wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
 
-    use craft::plugin::commands;
     use craft::plugin::types::{FieldFailure, PluginError};
     use exports::craft::plugin::entry::Guest;
     use serde_json::{Value, json};
 
     use crate::boards::{self, Body};
     use crate::common::{self, PlanError, Step};
+    use crate::host::commands;
     use crate::names;
-    use crate::{box_joint, cut_list, dovetail, dowel, half_lap};
+    use crate::{box_joint, cut_list, cut_sheet, dovetail, dowel, half_lap};
 
     struct Plugin;
 
     impl Guest for Plugin {
         fn execute(entry: String, params: String) -> Result<String, PluginError> {
-            names::start();
-            let params: Value =
-                serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
-            match entry.as_str() {
-                "box-joint" => run_box_joint(&params),
-                "dovetail" => run_dovetail(&params),
-                "dowel-joint" => run_dowel(&params),
-                "half-lap" => run_half_lap(&params),
-                "cut-list" => run_cut_list(&params),
-                other => Err(invalid("entry", format!("unknown entry: {other}"))),
-            }
+            commands::start();
+            run_entry(&entry, &params).map_err(|e| commands::name_field(&entry, e))
+        }
+    }
+
+    fn run_entry(entry: &str, params: &str) -> Result<String, PluginError> {
+        let params: Value =
+            serde_json::from_str(params).map_err(|e| invalid("params", e.to_string()))?;
+        match entry {
+            "box-joint" => run_box_joint(&params),
+            "dovetail" => run_dovetail(&params),
+            "dowel-joint" => run_dowel(&params),
+            "half-lap" => run_half_lap(&params),
+            "cut-list" => run_cut_list(&params),
+            other => Err(invalid("entry", format!("unknown entry: {other}"))),
         }
     }
 
@@ -46,7 +52,7 @@ mod component {
         for step in steps {
             let mut call = step.params.clone();
             common::resolve_sketch_refs(&mut call, &sketches).map_err(from_plan)?;
-            let reply = names::run(step.command, &call.to_string())?;
+            let reply = commands::run(step.command, &call.to_string())?;
             if step.command == common::SKETCH_CREATE {
                 let id = common::sketch_id(&parse(&reply)?)
                     .ok_or_else(|| invalid("reply", "sketch.create gave no sketch id"))?;
@@ -142,7 +148,36 @@ mod component {
         } else {
             None
         };
-        Ok(cut_list::reply(&r, &rows, note).to_string())
+        // The preview shows the model; a drawing would only take its place.
+        let drawing = if r.add_drawing && !is_preview() {
+            Some(add_drawing(&rows, r.inches)?)
+        } else {
+            None
+        };
+        Ok(cut_list::reply(&r, &rows, note, drawing).to_string())
+    }
+
+    /// Puts the list on a drawing of its own, ready to print.
+    fn add_drawing(rows: &[cut_list::Row], inches: bool) -> Result<Value, PluginError> {
+        let query = json!({"timeline": "summary", "bodies": false, "sketches": false});
+        let design = parse(&commands::run("document.inspect", &query.to_string())?)?;
+        let drawings = parse(&commands::run("drawing.list", "{}")?)?;
+        let name = names::FeatureNames::from_items(&drawings["drawings"]).claim(cut_sheet::NAME);
+        let title = design["name"].as_str().unwrap_or_default();
+        for (command, params) in cut_sheet::steps(rows, inches, title, &name).map_err(from_plan)? {
+            commands::run(command, &params.to_string())?;
+        }
+        // The window stays on the model, whose tools would wait for an open drawing.
+        commands::run("drawing.close", "{}")?;
+        Ok(json!(name))
+    }
+
+    fn is_preview() -> bool {
+        commands::run("plugin.preview", "{}")
+            .ok()
+            .and_then(|s| serde_json::from_str::<Value>(&s).ok())
+            .and_then(|v| v.get("preview")?.as_bool())
+            .unwrap_or(false)
     }
 
     fn parse(text: &str) -> Result<Value, PluginError> {
