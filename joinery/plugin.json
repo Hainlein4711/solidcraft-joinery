@@ -1,7 +1,7 @@
 {
   "id": "joinery",
   "name": "Joinery",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "min_host_version": "0.70.0",
   "description": "Woodworking joints between two existing boards: box joints, through dovetails, dowel joints and half-laps, cut as exact geometry; plus a printable cut list of any design with counts, board feet and CSV.",
   "capabilities": [
@@ -226,11 +226,11 @@
               "oneOf": [
                 {
                   "const": "1:6",
-                  "title": "1:6 (hardwood)"
+                  "title": "1:6 (softwood)"
                 },
                 {
                   "const": "1:8",
-                  "title": "1:8 (softwood)"
+                  "title": "1:8 (hardwood)"
                 },
                 {
                   "const": "custom",
