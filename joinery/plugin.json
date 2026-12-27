@@ -1,9 +1,9 @@
 {
   "id": "joinery",
   "name": "Joinery",
-  "version": "0.1.3",
-  "min_host_version": "0.68.0",
-  "description": "Woodworking joints between two existing boards: box joints, through dovetails, dowel joints and half-laps, cut as exact geometry; plus a cut list of any design with counts, board feet and CSV.",
+  "version": "0.2.0",
+  "min_host_version": "0.70.0",
+  "description": "Woodworking joints between two existing boards: box joints, through dovetails, dowel joints and half-laps, cut as exact geometry; plus a printable cut list of any design with counts, board feet and CSV.",
   "capabilities": [
     "commands@0.2"
   ],
@@ -19,7 +19,12 @@
       "sketch.line",
       "sketch.finish",
       "solid.extrude",
-      "note.add"
+      "note.add",
+      "drawing.list",
+      "drawing.create",
+      "drawing.sheet.add",
+      "drawing.note.add",
+      "plugin.preview"
     ],
     "limits": {
       "fuel": 1000000000,
@@ -626,6 +631,12 @@
               "title": "Add as a note",
               "default": false,
               "description": "Also puts the cut list in the design as a note above the parts."
+            },
+            "add_drawing": {
+              "type": "boolean",
+              "title": "Add as a printable sheet",
+              "default": false,
+              "description": "Also puts the cut list on a drawing of its own and opens it. Press Ctrl+P there to print it or save it as a PDF."
             }
           },
           "x-solidcraft-submit-label": "Generate Cut List",

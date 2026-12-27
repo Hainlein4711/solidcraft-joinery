@@ -16,6 +16,7 @@ pub struct Request {
     pub bodies: Option<Vec<String>>,
     pub inches: bool,
     pub add_note: bool,
+    pub add_drawing: bool,
 }
 
 pub fn request(params: &Value) -> Result<Request, PlanError> {
@@ -25,6 +26,7 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
         bodies: crate::boards::picked_names(params, "bodies")?,
         inches: units == "in",
         add_note: boolean(params, "add_note", false)?,
+        add_drawing: boolean(params, crate::cut_sheet::FIELD, false)?,
     })
 }
 
@@ -118,7 +120,7 @@ pub fn by_thickness(rows: &[Row]) -> Vec<(f64, f64, f64)> {
     out
 }
 
-fn dim(mm: f64, inches: bool) -> f64 {
+pub fn dim(mm: f64, inches: bool) -> f64 {
     if inches {
         round_to(mm / 25.4, 3)
     } else {
@@ -190,7 +192,7 @@ pub fn note_anchor(bodies: &[Body]) -> [f64; 3] {
     [x, y, z + 10.0].map(|v| if v.is_finite() { round_to(v, 3) } else { 0.0 })
 }
 
-pub fn reply(r: &Request, rows: &[Row], note: Option<Value>) -> Value {
+pub fn reply(r: &Request, rows: &[Row], note: Option<Value>, drawing: Option<Value>) -> Value {
     let inches = r.inches;
     let parts: usize = rows.iter().map(Row::count).sum();
     let volume: f64 = rows.iter().map(Row::volume).sum();
@@ -218,11 +220,12 @@ pub fn reply(r: &Request, rows: &[Row], note: Option<Value>) -> Value {
         },
         "csv": csv(rows, inches),
         "note": note,
+        "drawing": drawing,
     })
 }
 
 #[cfg(test)]
-mod tests {
+pub mod tests {
     use super::*;
     use crate::boards::tests::bb;
 
@@ -305,7 +308,7 @@ mod tests {
         let every = request(&json!({})).unwrap();
         assert!(chosen(&every, &[]).is_err());
         assert!(request(&json!({"units": "cm"})).is_err());
-        let rep = reply(&every, &rows(&all), None);
+        let rep = reply(&every, &rows(&all), None, None);
         assert_eq!(rep["totals"]["parts"], json!(5));
         assert_eq!(rep["by_thickness"][0]["total_length"], json!(1928.0));
     }

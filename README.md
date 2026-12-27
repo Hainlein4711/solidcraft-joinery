@@ -4,7 +4,7 @@
 
 Join the boards you have already drawn: pick two boards and Joinery cuts a box joint, a through dovetail, dowel holes or a half-lap between them as exact native geometry in [SolidCraft](https://solidcraft.io/), ready to print or to take to the workshop. The cut list tool turns any design into a list of parts with sizes, counts, board feet and a CSV for your spreadsheet.
 
-**Requires SolidCraft 0.68.0 or newer.** If the install fails, update SolidCraft first.
+**Requires SolidCraft 0.70.0 or newer.** If the install fails, update SolidCraft first.
 
 ## Install
 
@@ -26,7 +26,7 @@ All five tools live under the **Joinery** drop-down in SolidCraft's **Model** ta
 | `joinery.dovetail` | **Through Dovetail** | Through dovetail at the same kind of corner: the tail board, slope `1:6` (hardwood), `1:8` (softwood) or a custom angle, the number of tails, the pin width, half-pins or half-tails at the edges, and the clearance. The tail profile is sketched and cut by extrusion. |
 | `joinery.dowel-joint` | **Dowel Joint** | Dowel holes across a butt joint into both boards: `6`, `8` or `10 mm` dowels or a custom diameter, by count or by spacing, the depth into each board and the edge distance. The reply gives the dowel length to cut. |
 | `joinery.half-lap` | **Half-Lap** | Two flush boards that cross, meet in a T or overlap at a corner each lose half their thickness where they overlap, with clearance at the notch sides. |
-| `joinery.cut-list` | **Cut List** | Lists every body (or the picked ones) as length × width × thickness, groups identical parts, and gives the count, the total length per thickness, the volume and the board feet, as rows and as CSV text. Optionally adds the list to the design as a note. It changes no geometry. |
+| `joinery.cut-list` | **Cut List** | Lists every body (or the picked ones) as length × width × thickness, groups identical parts, and gives the count, the total length per thickness, the volume and the board feet, as rows and as CSV text. Optionally puts the list on a drawing to print or save as a PDF, or adds it to the design as a note. It changes no geometry. |
 
 ### What counts as a board
 
@@ -47,6 +47,8 @@ A joint is a set of ordinary cut features in the timeline. **SolidCraft does not
 ### Cut list
 
 The cut list reads each body's bounding box, so a jointed board is listed at its full stock size. Parts whose sizes agree to `0.1 mm` are one row. Board feet are length × width × thickness in inches divided by 144. **Units** switches the sizes to inches; volumes stay in cm³.
+
+**To print it**, tick **Add as a printable sheet**. The list is put on a drawing of its own, on A4 paper for millimetres and on Letter for inches, and the drawing opens. Press **Ctrl+P** there to print it or save it as a PDF. The drawing stays in the design; it does not follow later changes, so run the tool again after you change a part.
 
 ## Previews
 

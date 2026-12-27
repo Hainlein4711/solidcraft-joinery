@@ -18,9 +18,13 @@ impl FeatureNames {
     /// The names of the design's features, from a `document.inspect` reply. A reply without a
     /// timeline gives an empty set; the host still refuses a clash then.
     pub fn from_document(doc: &Value) -> Self {
-        let taken = doc
-            .get("timeline")
-            .and_then(Value::as_array)
+        FeatureNames::from_items(&doc["timeline"])
+    }
+
+    /// The names of a list of named items.
+    pub fn from_items(items: &Value) -> Self {
+        let taken = items
+            .as_array()
             .into_iter()
             .flatten()
             .filter_map(|item| item.get("name")?.as_str().map(str::to_string))
