@@ -3,7 +3,7 @@
   "id": "joinery",
   "name": "Joinery",
   "kind": "plugin",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "licence": "Apache-2.0",
   "min_app_version": "0.70.0",
   "summary": "Box joints, through dovetails, dowel joints and half-laps between any two boards of your design, plus a printable cut list with board feet and CSV.",
@@ -24,7 +24,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "joinery-0.2.0.zip",
+      "asset": "joinery-0.2.1.zip",
       "role": "package"
     },
     {
