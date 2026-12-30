@@ -99,3 +99,7 @@ Joinery is free and open-source (`MIT OR Apache-2.0`). If it saves you time or h
 ## Licence
 
 MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`).
+
+### Live Docked Panel
+
+![Live Cut List Panel in SolidCraft](images/live-panel.png)
