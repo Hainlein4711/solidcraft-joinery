@@ -10,19 +10,23 @@ mod dowel;
 mod half_lap;
 mod host;
 mod names;
+mod panel;
 
 #[cfg(target_arch = "wasm32")]
 mod component {
-    wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
+    wit_bindgen::generate!({ path: "wit", world: "panel-plugin" });
 
-    use craft::plugin::types::{FieldFailure, PluginError};
+    use craft::plugin::types::{Datum, FieldFailure, PluginError, Value as Cell};
+    use craft::plugin::ui;
     use exports::craft::plugin::entry::Guest;
+    use exports::craft::plugin::ui_provider;
     use serde_json::{Value, json};
 
     use crate::boards::{self, Body};
     use crate::common::{self, PlanError, Step};
     use crate::host::commands;
     use crate::names;
+    use crate::panel;
     use crate::{box_joint, cut_list, cut_sheet, dovetail, dowel, half_lap};
 
     struct Plugin;
@@ -43,6 +47,11 @@ mod component {
             "dowel-joint" => run_dowel(&params),
             "half-lap" => run_half_lap(&params),
             "cut-list" => run_cut_list(&params),
+            "cut-list-panel" => run_cut_list_panel(),
+            "cut-list-changed" => {
+                ui::set_data(panel::PANEL, &to_data(panel::stale_data()))?;
+                Ok("{}".into())
+            }
             other => Err(invalid("entry", format!("unknown entry: {other}"))),
         }
     }
@@ -154,7 +163,126 @@ mod component {
         } else {
             None
         };
+        let _ = ui::clear_data(panel::PANEL);
+        let _ = ui::set_data(panel::PANEL, &to_data(panel::build_data(&rows)));
         Ok(cut_list::reply(&r, &rows, note, drawing).to_string())
+    }
+
+    fn run_cut_list_panel() -> Result<String, PluginError> {
+        let all = measure()?;
+        let rows = cut_list::rows(&all);
+        ui::clear_data(panel::PANEL)?;
+        ui::set_data(panel::PANEL, &to_data(panel::build_data(&rows)))?;
+        ui::show_panel(panel::PANEL, true)?;
+        let parts: usize = rows.iter().map(cut_list::Row::count).sum();
+        Ok(json!({
+            "groups": rows.len(),
+            "parts": parts,
+        })
+        .to_string())
+    }
+
+    fn to_data(cells: Vec<(String, panel::Cell)>) -> Vec<Datum> {
+        cells
+            .into_iter()
+            .map(|(path, cell)| Datum {
+                path,
+                value: match cell {
+                    panel::Cell::Text(t) => Cell::Text(t),
+                    panel::Cell::Number(n) => Cell::Number(n),
+                },
+            })
+            .collect()
+    }
+
+    impl ui_provider::Guest for Plugin {
+        fn describe() -> ui::Declarations {
+            declarations()
+        }
+        fn on_event(_event: ui::UiEvent) -> Result<(), PluginError> {
+            Ok(())
+        }
+        fn on_enter(_workspace: String) -> Result<(), PluginError> {
+            Ok(())
+        }
+        fn on_exit(_workspace: String) -> Result<(), PluginError> {
+            Ok(())
+        }
+    }
+
+    fn declarations() -> ui::Declarations {
+        use ui::{
+            ButtonSpec, Column, Declarations, DockZone, Field, FieldKind, FormSpec, Layout, Node,
+            PanelSpec, SelectionMode, TableSpec, Widget,
+        };
+        let col = |key: &str, label: &str, unit: Option<&str>| Column {
+            key: key.into(),
+            label: label.into(),
+            unit: unit.map(str::to_string),
+        };
+        let field = |key: &str, label: &str| Field {
+            key: key.into(),
+            label: label.into(),
+            kind: FieldKind::Text,
+            choices: Vec::new(),
+            on_change: None,
+        };
+        Declarations {
+            ui_version: 1,
+            panels: vec![PanelSpec {
+                id: panel::PANEL.into(),
+                title: "Cut List".into(),
+                zones: vec![DockZone::Bottom, DockZone::Right],
+                layout: Layout {
+                    root: 0,
+                    nodes: vec![
+                        Node {
+                            widget: Widget::Group(vec![1, 2, 3]),
+                        },
+                        Node {
+                            widget: Widget::Toolbar(vec![
+                                ButtonSpec {
+                                    label: "Refresh".into(),
+                                    icon: None,
+                                    entry: "cut-list-panel".into(),
+                                },
+                                ButtonSpec {
+                                    label: "Cut List".into(),
+                                    icon: None,
+                                    entry: "cut-list".into(),
+                                },
+                            ]),
+                        },
+                        Node {
+                            widget: Widget::Table(TableSpec {
+                                bind: "/boards".into(),
+                                row_id: "id".into(),
+                                columns: vec![
+                                    col("part", "Boards", None),
+                                    col("count", "Qty", None),
+                                    col("length", "Length", Some("length")),
+                                    col("width", "Width", Some("length")),
+                                    col("thickness", "Thickness", Some("length")),
+                                ],
+                                select: SelectionMode::None,
+                                on_select: None,
+                                on_edit: None,
+                            }),
+                        },
+                        Node {
+                            widget: Widget::Form(FormSpec {
+                                bind: "/summary".into(),
+                                fields: vec![
+                                    field("state", "Status"),
+                                    field("totals", "Totals"),
+                                ],
+                            }),
+                        },
+                    ],
+                },
+            }],
+            workspaces: Vec::new(),
+        }
     }
 
     /// Puts the list on a drawing of its own, ready to print.

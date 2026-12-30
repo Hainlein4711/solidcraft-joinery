@@ -1,11 +1,13 @@
 {
   "id": "joinery",
   "name": "Joinery",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "min_host_version": "0.70.0",
   "description": "Woodworking joints between two existing boards: box joints, through dovetails, dowel joints and half-laps, cut as exact geometry; plus a printable cut list of any design with counts, board feet and CSV.",
   "capabilities": [
-    "commands@0.2"
+    "commands@0.2",
+    "ui@0.1",
+    "design@0.1"
   ],
   "runtime": {
     "module": "joinery.wasm",
@@ -40,7 +42,8 @@
           "dovetail",
           "dowel-joint",
           "half-lap",
-          "cut-list"
+          "cut-list",
+          "cut-list-panel"
         ],
         "icon": "icons/joinery.svg"
       }
@@ -653,8 +656,142 @@
           "x-solidcraft-submit-label": "Generate Cut List",
           "x-solidcraft-icon": "icons/cut-list.svg"
         }
+      },
+      {
+        "name": "cut-list-panel",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "title": "Live Cut List Panel",
+          "x-solidcraft-icon": "icons/cut-list-panel.svg",
+          "additionalProperties": true,
+          "properties": {}
+        }
+      },
+      {
+        "name": "cut-list-changed",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {}
+        }
       }
-    ]
+    ],
+    "listeners": [
+      {
+        "entry": "cut-list-changed",
+        "on": [
+          "design.changed"
+        ]
+      }
+    ],
+    "ui": {
+      "ui_version": 1,
+      "panels": [
+        {
+          "id": "cut-list",
+          "title": "Cut List",
+          "zones": [
+            "bottom",
+            "right"
+          ],
+          "initially_visible": false,
+          "layout": {
+            "root": 0,
+            "nodes": [
+              {
+                "widget": {
+                  "group": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              },
+              {
+                "widget": {
+                  "toolbar": [
+                    {
+                      "label": "Refresh",
+                      "icon": null,
+                      "entry": "cut-list-panel"
+                    },
+                    {
+                      "label": "Cut List",
+                      "icon": null,
+                      "entry": "cut-list"
+                    }
+                  ]
+                }
+              },
+              {
+                "widget": {
+                  "table": {
+                    "bind": "/boards",
+                    "row_id": "id",
+                    "columns": [
+                      {
+                        "key": "part",
+                        "label": "Boards",
+                        "unit": null
+                      },
+                      {
+                        "key": "count",
+                        "label": "Qty",
+                        "unit": null
+                      },
+                      {
+                        "key": "length",
+                        "label": "Length",
+                        "unit": "length"
+                      },
+                      {
+                        "key": "width",
+                        "label": "Width",
+                        "unit": "length"
+                      },
+                      {
+                        "key": "thickness",
+                        "label": "Thickness",
+                        "unit": "length"
+                      }
+                    ],
+                    "select": "none",
+                    "on_select": null,
+                    "on_edit": null
+                  }
+                }
+              },
+              {
+                "widget": {
+                  "form": {
+                    "bind": "/summary",
+                    "fields": [
+                      {
+                        "key": "state",
+                        "label": "Status",
+                        "kind": "text",
+                        "choices": [],
+                        "on_change": null
+                      },
+                      {
+                        "key": "totals",
+                        "label": "Totals",
+                        "kind": "text",
+                        "choices": [],
+                        "on_change": null
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "workspaces": []
+    }
   },
   "updates": {
     "github": "Hainlein4711/solidcraft-joinery"

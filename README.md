@@ -27,6 +27,7 @@ All five tools live under the **Joinery** drop-down in SolidCraft's **Model** ta
 | `joinery.dowel-joint` | **Dowel Joint** | Dowel holes across a butt joint into both boards: `6`, `8` or `10 mm` dowels or a custom diameter, by count or by spacing, the depth into each board and the edge distance. The reply gives the dowel length to cut. |
 | `joinery.half-lap` | **Half-Lap** | Two flush boards that cross, meet in a T or overlap at a corner each lose half their thickness where they overlap, with clearance at the notch sides. |
 | `joinery.cut-list` | **Cut List** | Lists every body (or the picked ones) as length × width × thickness, groups identical parts, and gives the count, the total length per thickness, the volume and the board feet, as rows and as CSV text. Optionally puts the list on a drawing to print or save as a PDF, or adds it to the design as a note. It changes no geometry. |
+| `joinery.cut-list-panel` | **Live Cut List Panel** | Opens the docked **Cut List** panel showing grouped boards, quantities, dimensions (mm/in), and board feet as you model. |
 
 ### What counts as a board
 

@@ -1,0 +1,14 @@
+{
+  "entry": "cut-list-panel",
+  "description": "Open and populate the live Cut List panel for a five-board carcass.",
+  "design": "carcass.sc",
+  "params": {},
+  "expect": {
+    "reply": {
+      "result": {
+        "groups": 3,
+        "parts": 5
+      }
+    }
+  }
+}

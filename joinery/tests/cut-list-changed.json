@@ -1,0 +1,16 @@
+{
+  "entry": "cut-list-changed",
+  "description": "Handle design.changed listener notification cleanly.",
+  "design": "carcass.sc",
+  "params": {
+    "design": {
+      "document_id": "d",
+      "revision": "r1"
+    }
+  },
+  "expect": {
+    "reply": {
+      "result": {}
+    }
+  }
+}
