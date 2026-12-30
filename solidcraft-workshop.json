@@ -46,6 +46,10 @@
     {
       "path": "images/half-lap.png",
       "role": "image"
+    },
+    {
+      "path": "images/in-app.png",
+      "role": "image"
     }
   ]
 }
